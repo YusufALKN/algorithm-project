@@ -42,8 +42,17 @@ check('bad input is refused with a message', () => {
   assert.throws(() => own.addVertex(square, [110, 100]), /too close/);
 });
 
+check('a vertex may not be moved onto another one', () => {
+  assert.ok(!own.isFree(square, [300, 110], 0));
+  assert.ok(own.isFree(square, [110, 110], 0));
+});
+
 check('the add button finds a free place up to the limit', () => {
   let g = { positions: [], edges: [] };
   for (let i = 0; i < own.OWN_LIMITS.vertices; i++) g = own.addVertex(g, own.freePlace(g));
   assert.throws(() => own.addVertex(g, own.freePlace(g)), /room for 12/);
+  // A layout that blocks the whole tidy grid.
+  let blocked = { positions: [], edges: [] };
+  for (const y of [100, 200, 300]) for (const x of [130, 330, 530]) blocked = own.addVertex(blocked, [x, y]);
+  own.addVertex(blocked, own.freePlace(blocked));
 });

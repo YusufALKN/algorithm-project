@@ -100,7 +100,11 @@
       };
       // While typing, a half-written number such as "-" is not an error yet.
       cost.addEventListener('input', () => { if (cost.value !== '') update(); });
-      cost.addEventListener('change', () => { if (!update()) cost.value = own.edges[i][2]; });
+      cost.addEventListener('change', () => {
+        // Already stored while typing. Drawing again would take the focus from the picture.
+        if (cost.value !== '' && Number(cost.value) === own.edges[i][2]) return;
+        if (!update()) cost.value = own.edges[i][2];
+      });
       const remove = htmlNode('button', 'small', 'Remove');
       remove.type = 'button';
       remove.setAttribute('aria-label', `Remove edge ${u} to ${v}`);
@@ -166,15 +170,20 @@
     return [x, y];
   };
 
+  function cancelDrag() {
+    if (drag && drag.moved) { own = drag.before; drawPicture(); }
+    drag = null;
+  }
+
   svg.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
     const item = event.target.closest('[data-vertex], [data-edge]');
-    drag = { data: item ? { ...item.dataset } : {}, from: toGraph(event), moved: false };
+    drag = { data: item ? { ...item.dataset } : {}, from: toGraph(event), before: own, moved: false };
     svg.setPointerCapture(event.pointerId);
   });
   svg.addEventListener('pointermove', (event) => {
     if (!drag) return;
-    if (event.buttons === 0) { drag = null; return; } // the button was released outside the page
+    if (event.buttons === 0) { cancelDrag(); return; } // the button was released outside the page
     const point = toGraph(event);
     if (Math.hypot(point[0] - drag.from[0], point[1] - drag.from[1]) > 6) drag.moved = true;
     if (drag.moved && drag.data.vertex !== undefined) {
@@ -184,14 +193,26 @@
   });
   svg.addEventListener('pointerup', (event) => {
     if (!drag) return;
-    const { data, moved } = drag;
+    const { data, before, moved } = drag;
     drag = null;
-    if (moved) { if (data.vertex !== undefined) publish(); return; }
+    if (moved) {
+      if (data.vertex === undefined) return;
+      const v = Number(data.vertex);
+      if (isFree(own, own.positions[v], v)) {
+        say('');
+        publish();
+      } else {
+        own = before;
+        say(`Vertex ${v} went back: that place is too close to another vertex.`, true);
+        drawPicture();
+      }
+      return;
+    }
     if (data.vertex !== undefined) pickVertex(Number(data.vertex));
     else if (data.edge !== undefined) editCost(Number(data.edge));
     else add(toGraph(event));
   });
-  svg.addEventListener('pointercancel', () => { drag = null; });
+  svg.addEventListener('pointercancel', cancelDrag);
   // The browser moves focus after a press on the picture; this keeps the focus set above.
   svg.addEventListener('mousedown', (event) => event.preventDefault());
   svg.addEventListener('keydown', (event) => {

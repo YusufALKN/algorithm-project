@@ -8,6 +8,11 @@ const clamp = (value, low, high) => Math.round(Math.max(low, Math.min(high, valu
 const keepInside = ([x, y]) => [
   clamp(x, OWN_LIMITS.minX, OWN_LIMITS.maxX), clamp(y, OWN_LIMITS.minY, OWN_LIMITS.maxY)];
 
+// True if a vertex fits there; `except` is the vertex that is being moved.
+function isFree(own, [x, y], except = -1) {
+  return own.positions.every(([a, b], i) => i === except || Math.hypot(a - x, b - y) >= OWN_LIMITS.gap);
+}
+
 function readCost(value) {
   const cost = Number(value);
   if (String(value).trim() === '' || !Number.isInteger(cost) || Math.abs(cost) > OWN_LIMITS.cost) {
@@ -21,7 +26,7 @@ function addVertex(own, point) {
     throw new Error(`This screen has room for ${OWN_LIMITS.vertices} vertices.`);
   }
   const place = keepInside(point);
-  if (own.positions.some(([x, y]) => Math.hypot(x - place[0], y - place[1]) < OWN_LIMITS.gap)) {
+  if (!isFree(own, place)) {
     throw new Error('That is too close to another vertex. Click a free place.');
   }
   return { ...own, positions: [...own.positions, place] };
@@ -29,12 +34,15 @@ function addVertex(own, point) {
 
 // A free place for a vertex added with the button, without a mouse.
 function freePlace(own) {
-  for (const y of [100, 200, 300]) {
-    for (let x = 80; x <= 580; x += 100) {
-      if (own.positions.every(([a, b]) => Math.hypot(a - x, b - y) >= OWN_LIMITS.gap)) return [x, y];
+  // First a tidy grid; if the learner's layout blocks it, look everywhere.
+  for (const step of [100, 10]) {
+    for (let y = 100; y <= OWN_LIMITS.maxY; y += step) {
+      for (let x = 80; x <= OWN_LIMITS.maxX; x += step) {
+        if (isFree(own, [x, y])) return [x, y];
+      }
     }
   }
-  return [320, 350];
+  return [320, 200];
 }
 
 function moveVertex(own, v, point) {
@@ -74,6 +82,6 @@ function toCourseFormat(own) {
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    OWN_LIMITS, addVertex, freePlace, moveVertex, removeVertex, addEdge, setCost, removeEdge, toCourseFormat,
+    OWN_LIMITS, isFree, addVertex, freePlace, moveVertex, removeVertex, addEdge, setCost, removeEdge, toCourseFormat,
   };
 }
