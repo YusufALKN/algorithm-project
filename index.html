@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn Prim’s algorithm</title>
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main">
+    <div class="nav-links">
+      <a href="#steps">Step by step</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#test">Test yourself</a>
+      <a href="#build">Make your own graph</a>
+    </div>
+    <div class="colors">
+      <button id="colors-button" type="button" aria-expanded="false" aria-controls="colors-menu">Colorblind mode: <span id="colors-current">Off</span></button>
+      <fieldset id="colors-menu" hidden>
+        <legend>Choose the colours that suit your eyes</legend>
+          <label><input type="radio" name="colors" value="standard" data-name="Off"><span>Off<small>Standard colours</small></span></label>
+          <label><input type="radio" name="colors" value="protanopia" data-name="Protanopia"><span>Protanopia<small>Red looks dark or missing</small></span></label>
+          <label><input type="radio" name="colors" value="deuteranopia" data-name="Deuteranopia"><span>Deuteranopia<small>Red and green look alike</small></span></label>
+          <label><input type="radio" name="colors" value="tritanopia" data-name="Tritanopia"><span>Tritanopia<small>Blue and yellow look alike</small></span></label>
+          <label><input type="radio" name="colors" value="achromatopsia" data-name="Achromatopsia"><span>Achromatopsia<small>No colours, only light and dark</small></span></label>
+      </fieldset>
+    </div>
+  </nav>
+
+  <div id="tutorial" hidden>
+    <main class="lesson">
+      <ol id="lesson-stages" class="stages" aria-label="Stages"></ol>
+      <section class="card" aria-labelledby="lesson-title">
+        <div class="narrator">
+          <div class="speaker">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="face" cx="32" cy="36" r="18"/>
+              <path class="hat" d="M12 30a20 20 0 0 1 40 0z"/>
+              <path class="hat" d="M8 29h48v5H8z"/>
+              <circle class="eye" cx="25" cy="40" r="2.4"/>
+              <circle class="eye" cx="39" cy="40" r="2.4"/>
+              <path class="smile" d="M25 46q7 6 14 0"/>
+            </svg>
+            <span>Ada, network engineer</span>
+          </div>
+          <h1 id="lesson-title" tabindex="-1"></h1>
+          <div id="lesson-text"></div>
+          <div id="lesson-links" class="check"></div>
+          <div id="lesson-check" class="check"></div>
+          <p id="lesson-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="picture">
+          <svg id="lesson-graph" class="graph" viewBox="0 0 640 400"></svg>
+          <div id="lesson-queue-box" class="queue-box">
+            <h2>Priority queue</h2>
+            <p id="lesson-taken" class="taken"></p>
+            <ol id="lesson-queue" class="queue"></ol>
+          </div>
+          <pre id="lesson-code" class="code numbered" tabindex="0" aria-label="Main loop of the program"></pre>
+        </div>
+        <div class="controls">
+          <button id="lesson-back" type="button">Back</button>
+          <button id="lesson-next" type="button" class="primary">Next</button>
+          <span id="lesson-counter"></span>
+          <span id="lesson-hint" class="hint"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="steps">
+  <header>
+    <h1 id="steps-title" tabindex="-1">Prim step by step</h1>
+    <p><span id="steps-intro"></span> Start at vertex 0 and watch the cheapest network grow.
+      New to graphs? <a href="#tutorial">Take the tutorial first.</a></p>
+    <label class="field">Graph <select id="steps-graph"></select></label>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" aria-label="Graph and steps">
+      <div class="controls">
+        <button id="back" type="button">Back</button>
+        <button id="next" type="button" class="primary">Next</button>
+        <span id="counter"></span>
+        <span class="hint">or use the ← and → keys</span>
+      </div>
+      <div id="message" class="message" aria-live="polite" aria-atomic="true">
+        <h2 id="message-title"></h2>
+        <p id="message-text"></p>
+        <ul id="message-checks"></ul>
+      </div>
+      <svg id="graph" class="graph" viewBox="0 0 640 400" role="img" aria-label="Campus graph"></svg>
+      <ul class="legend">
+        <li><svg viewBox="0 0 36 10" aria-hidden="true"><line class="edge tree" x1="2" y1="5" x2="34" y2="5"/></svg>In the tree</li>
+        <li><svg viewBox="0 0 36 10" aria-hidden="true"><line class="edge best" x1="2" y1="5" x2="34" y2="5"/></svg>Candidate: cheapest known edge to that vertex</li>
+        <li><svg viewBox="0 0 36 10" aria-hidden="true"><line class="edge leaving" x1="2" y1="5" x2="34" y2="5"/></svg>Also leaves the tree, but costs more or is not checked yet</li>
+        <li><svg viewBox="0 0 36 10" aria-hidden="true"><line class="edge" x1="2" y1="5" x2="34" y2="5"/></svg>Other edge</li>
+      </ul>
+    </section>
+
+    <section class="state" aria-label="What the program remembers">
+      <div>
+        <h2>Keys</h2>
+        <p class="note">Cheapest known edge from the tree to each vertex. ∞ means none yet.</p>
+        <table>
+          <thead><tr><th scope="col">Vertex</th><th scope="col">Key</th><th scope="col">Edge</th></tr></thead>
+          <tbody id="keys"></tbody>
+        </table>
+        <p class="total">Tree cost so far: <strong id="weight"></strong></p>
+      </div>
+      <div>
+        <h2>Priority queue</h2>
+        <p class="note">Pairs of (key, vertex). The smallest leaves first.</p>
+        <p id="taken" class="taken"></p>
+        <ol id="queue" class="queue"></ol>
+      </div>
+    </section>
+
+    <section class="program" aria-label="Program code">
+      <h2>The code that runs in this step</h2>
+      <pre id="code" class="code" tabindex="0"></pre>
+    </section>
+  </main>
+  </div>
+
+  <div id="test" hidden>
+    <main class="lesson">
+      <section class="card" aria-labelledby="test-title">
+        <div class="narrator">
+          <h1 id="test-title" tabindex="-1">Test yourself</h1>
+          <p>Now you are Prim’s algorithm. The filled vertex is the start. Click the vertex that joins the tree next,
+            until every vertex is in.</p>
+          <div class="fields">
+            <label class="field">Graph <select id="test-graph"></select></label>
+            <label class="field">Start vertex <select id="test-start"></select></label>
+          </div>
+          <label class="tick"><input id="test-hints" type="checkbox"> Help me: show the keys and the candidate edges (dashed)</label>
+          <p id="test-progress"></p>
+          <p id="test-feedback" class="feedback" aria-live="polite"></p>
+          <p id="test-result" aria-live="polite"></p>
+        </div>
+        <svg id="test-svg" class="graph" viewBox="0 0 640 400" role="group"></svg>
+        <div class="controls"><button id="test-restart" type="button">Start again</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="build" hidden>
+    <header>
+      <h1 id="build-title" tabindex="-1">Make your own graph</h1>
+      <p>Click an empty place to add a vertex. Click two vertices to join them. Drag a vertex to move it.
+        Click an edge to change its cost.</p>
+    </header>
+    <main class="workspace">
+      <section class="stage" aria-label="Your graph">
+        <div class="controls">
+          <button id="build-add" type="button">Add vertex</button>
+          <button id="build-remove" type="button">Remove vertex</button>
+          <button id="build-clear" type="button">Clear all</button>
+          <button id="build-example" type="button">Load an example</button>
+        </div>
+        <p id="build-message" class="feedback" aria-live="polite"></p>
+        <svg id="build-svg" class="graph canvas" viewBox="0 0 640 400" role="group" aria-label="Your graph"></svg>
+      </section>
+      <section class="edge-list" aria-label="Edges">
+        <h2>Edges</h2>
+        <table>
+          <thead><tr><th scope="col">Edge</th><th scope="col">Cost</th><th scope="col"></th></tr></thead>
+          <tbody id="build-edges"></tbody>
+        </table>
+        <p id="build-no-edges" class="note">No edges yet. Click one vertex, then another.</p>
+      </section>
+      <section aria-label="Run Prim">
+        <h2>Run Prim on it</h2>
+        <p id="build-result" aria-live="polite"></p>
+        <button id="build-run" type="button" class="primary">Run Prim step by step</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="prim.js"></script>
+  <script src="app/graphs.js"></script>
+  <script src="app/recorder.js"></script>
+  <script src="app/lesson.js"></script>
+  <script src="app/quiz.js"></script>
+  <script src="app/own-graph.js"></script>
+  <script src="app/dom.js"></script>
+  <script src="app/graph-view.js"></script>
+  <script src="app/step-view.js"></script>
+  <script src="app/tutorial.js"></script>
+  <script src="app/test-view.js"></script>
+  <script src="app/build-view.js"></script>
+  <script src="app/nav.js"></script>
+</body>
+</html>
