@@ -18,8 +18,8 @@
     if (frame.type === 'start') {
       return {
         title: `Start at vertex ${u}`,
-        text: !frame.first ? `The queue is empty, but vertex ${u} is still outside: no edge joins it to the first tree. ` +
-          'So we start a second tree here, with key 0.' : `The tree is still empty. Vertex ${u} gets key 0 so that it leaves the queue first. ` +
+        text: !frame.first ? `The queue is empty, but vertex ${u} is still outside: no edge joins it to any tree so far. ` +
+          'So we start a new tree here, with key 0.' : `The tree is still empty. Vertex ${u} gets key 0 so that it leaves the queue first. ` +
           'Every other key is ∞, because no edge to the tree is known yet.',
       };
     }
@@ -58,10 +58,13 @@
         text: 'This graph is not connected, so no spanning tree exists. Prim built the cheapest tree for each separate part.',
       };
     }
+    if (graph.n === 1) {
+      return { title: 'Finished: the tree costs 0', text: 'The queue is empty. A single vertex is already a spanning tree, with no edges.' };
+    }
     return {
       title: `Finished: the network costs ${frame.weight}`,
       text: `The queue is empty. All ${graph.n} vertices are connected by ${frame.treeEdges.length} edges, ` +
-        'and no other network connecting them is cheaper.',
+        'and no other spanning tree is cheaper.',
     };
   }
 
@@ -124,7 +127,10 @@
   }
 
   $('steps-graph').addEventListener('change', (event) => load(event.target.value));
-  document.addEventListener('own-graph-changed', () => load(name));
+  document.addEventListener('own-graph-changed', () => {
+    if (name === 'own') load(name);
+    else fillGraphChoice($('steps-graph'), name); // keep the learner's place on the other graphs
+  });
   document.addEventListener('run-own-graph', () => load('own'));
   $('back').addEventListener('click', () => show(current - 1));
   $('next').addEventListener('click', () => show(current + 1));

@@ -44,7 +44,7 @@
     svg.setAttribute('role', type === 'vertices' || picksEdges ? 'group' : 'img');
 
     const chosen = card.showLearnerTree && learnerBest ? learnerBest.chosen
-      : [...(card.chosen || []), ...(type === 'edges' || state.solved ? state.chosen : [])];
+      : [...(card.chosen || []), ...(type === 'edges' || (type === 'edge' && state.solved) ? state.chosen : [])];
     const wrongPick = type === 'edge' && !state.solved ? state.chosen[0] : undefined;
 
     graph.edges.forEach(([u, v, w], i) => {
@@ -179,7 +179,7 @@
       button.type = 'button';
       button.addEventListener('click', () => { judge(); box.querySelector('button').focus(); });
       const { cost } = type === 'edges' ? examineEdges(graphs[card.graph || 'towns'], state.chosen) : {};
-      const status = type === 'edges' ? `${state.chosen.length} edges, cost ${cost}` : `${state.chosen.length} chosen`;
+      const status = type === 'edges' ? `${state.chosen.length} ${state.chosen.length === 1 ? 'edge' : 'edges'}, cost ${cost}` : `${state.chosen.length} chosen`;
       box.replaceChildren(button, htmlNode('span', 'status', status));
     } else {
       box.replaceChildren();

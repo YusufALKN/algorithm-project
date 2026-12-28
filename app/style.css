@@ -88,7 +88,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 .cost { font-size: 16px; font-weight: 600; fill: var(--ink); stroke: var(--panel); stroke-width: 6; paint-order: stroke; }
 .vertex circle { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
 .vertex text { font-size: 18px; font-weight: 700; fill: var(--ink); }
-.vertex.in-tree circle { fill: var(--tree); stroke: var(--tree); }
+.vertex.in-tree circle:not(.ring) { fill: var(--tree); stroke: var(--tree); }
 .vertex.in-tree text { fill: var(--page); }
 .vertex .ring { fill: none; stroke: none; }
 .vertex.current .ring { fill: none; stroke: var(--ink); stroke-width: 3; }
@@ -179,7 +179,7 @@ tr.done { color: var(--muted); }
 .clickable { cursor: pointer; }
 .edge-group.clickable:hover .edge:not(.tree) { stroke: var(--ink); }
 .vertex.clickable:hover circle { stroke: var(--candidate); stroke-width: 4; }
-.clickable:focus-visible { outline: none; }
+.clickable:focus { outline: none; }
 .edge-group.clickable:focus-visible .hit { stroke: var(--hover); }
 .edge-group.clickable:focus-visible .cost { fill: var(--candidate); }
 .vertex.clickable:focus-visible circle { stroke: var(--candidate); stroke-width: 5; }

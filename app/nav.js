@@ -44,6 +44,9 @@
     openMenu(false);
     button.focus();
   });
+  menu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !event.relatedTarget.closest('.colors')) openMenu(false);
+  });
   document.addEventListener('pointerdown', (event) => {
     if (!menu.hidden && !event.target.closest('.colors')) openMenu(false);
   });

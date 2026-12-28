@@ -53,17 +53,23 @@
     draw();
   }
 
-  function load(wanted) {
-    name = fillGraphChoice($('test-graph'), wanted);
-    graph = parseGraph(GRAPHS[name].text);
+  // Lists the graphs that can be played now and returns the chosen one.
+  function fillChoice(wanted) {
+    const chosen = fillGraphChoice($('test-graph'), wanted);
     // A spanning tree needs a connected graph, so an unfinished own graph is not offered here.
     const own = GRAPHS.own && parseGraph(GRAPHS.own.text);
     if (own && (own.n < 2 || !prim(own).connected)) {
       const option = [...$('test-graph').options].find((o) => o.value === 'own');
       option.disabled = true;
-      option.textContent += ' (not connected yet)';
-      if (name === 'own') { load('campus'); return; }
+      option.textContent += own.n < 2 ? ' (needs two vertices)' : ' (not connected yet)';
+      if (chosen === 'own') return fillChoice('campus');
     }
+    return chosen;
+  }
+
+  function load(wanted) {
+    name = fillChoice(wanted);
+    graph = parseGraph(GRAPHS[name].text);
     $('test-start').replaceChildren(...graph.adj.map((_, v) => new Option(v, v)));
     restart();
   }
@@ -72,6 +78,9 @@
   $('test-start').addEventListener('change', restart);
   $('test-restart').addEventListener('click', restart);
   $('test-hints').addEventListener('change', draw);
-  document.addEventListener('own-graph-changed', () => load(name));
+  document.addEventListener('own-graph-changed', () => {
+    if (name === 'own') load(name);
+    else fillChoice(name); // keep the learner's game on the other graphs
+  });
   load(name);
 })();

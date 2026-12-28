@@ -164,6 +164,7 @@ function buildCards() {
       check: {
         type: 'vertices',
         judge: (chosen) => {
+          if (chosen.length === 0) return { ok: false, text: 'Nothing is chosen yet. Click the vertices at the other end of 1’s edges.' };
           if (chosen.includes(1)) return { ok: false, text: 'Vertex 1 is where we start. Choose only the vertices at the other end of its edges.' };
           const extra = chosen.filter((v) => !neighbours.includes(v));
           if (extra.length) return { ok: false, text: `There is no edge between 1 and ${extra.join(' or ')}. Follow the lines that touch vertex 1.` };
