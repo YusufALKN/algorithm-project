@@ -182,8 +182,9 @@ function buildCards() {
     },
     {
       stage: 1, title: 'A cycle wastes money', costs: true, cycle,
-      text: ['These three edges make a loop: 0 to 1, 1 to 2, and back to 0. A loop is called a cycle.',
-        'Remove any one of them and the three towns are still connected. So in a cycle, one cable is always unnecessary.'],
+      text: ['These three edges make a loop: you can go from 0 to 1, then to 2, and back to 0 on a different road each time. A loop is called a cycle.',
+        'Remove any one of them and the three towns are still connected. So in a cycle, one cable is always unnecessary.',
+        'This is why you cannot choose some roads later. If cables already connect two towns, one more cable between them only makes a cycle.'],
     },
     {
       stage: 1, title: 'A spanning tree', costs: true, chosen: someTree,
@@ -242,7 +243,8 @@ function buildCards() {
       chosen: second.chosen, inside: second.inside, candidates: second.leaving,
       text: [`Vertex ${second.inside[1]} is in the tree now, so its edges can leave the tree too.`,
         `The cheapest dashed edge is ${edgeLabel(...towns.edges[second.leaving[0]])}, with cost ${towns.edges[second.leaving[0]][2]}. We add it next.`,
-        'An edge with both ends inside the tree is never added, because it would make a cycle.'],
+        'An edge with both ends inside the tree is never added, because it would make a cycle.',
+        'What if two edges share the lowest cost? Choose either one. The tree may look different, but the total cost at the end is the same.'],
     },
     {
       stage: 3, title: 'Why the rule is safe', costs: true,
