@@ -82,12 +82,14 @@ node tests/own-graph.test.js
 ## Team
 
 - Yusuf Alkan
+- Mehmet Cengiz
 
 ## AI tools used
 
 | Tool | Model | Used for |
 |---|---|---|
 | Claude Code 2.1.358 (desktop app) | Claude Opus 5.6 | Planning, code, teaching text, tests, debugging, this README. Three Claude Code agents also tested the code and the app |
+| Claude (claude.ai chat) | Claude Opus 5.6 | Ideas for the tests U1 and U2, the text of one prompt (log row 15), the first draft of the report |
 
 ## Outside code
 

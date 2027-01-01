@@ -4,6 +4,7 @@
 // was taken back. Prompts that exist only there go into a separate section.
 'use strict';
 const fs = require('fs');
+const path = require('path');
 
 const [output, main, ...copies] = process.argv.slice(2);
 if (!main) {
@@ -91,7 +92,8 @@ for (const file of copies) {
   }
 }
 
-const out = ['# AI session 01: Claude Code', '',
+const number = (path.basename(output).match(/\d+/) || ['01'])[0];
+const out = [`# AI session ${number}: Claude Code`, '',
   'Exported by `export-session.js` from the session file that Claude Code recorded. Prompts and answers are',
   'word for word; nothing is summarised. Times are Turkish time (UTC+3). Tool calls, their output and reports',
   'between agents are left out. Answers that followed an agent report stand under the last prompt before it.', ''];

@@ -998,6 +998,47 @@ Prompt ve çıktı sütunlarını dökümden doldururum; karar ve kontrol sana k
 
 > Tabloyu ve K1 testini sen düzenlemişsin, onlara dokunmuyorum. Yalnızca boş prompt tablosunu ve hata tablosundaki boş "Log row" sütununu dolduruyorum.
 
+**Claude** · 2027-01-01 20:06:46
+
+> [PROMPT_LOG.md](PROMPT_LOG.md)'deki prompt tablosu doldu: **17 satır**, promptlar kayıtla birebir aynı. Hata tablosundaki boş "Log row" numaralarını da ekledim, senin cümlelerine dokunmadım. Henüz commit atmadım.
+>
+> **Göndermeden önce bir sorun var.** Hata tablosuna "Later I tested by hand and found the same mistakes myself" yazmışsın. 2–6 numaralı hatalar bu bilgisayarda 28 Aralık 21:33'te, agent'lar bulduktan hemen sonra düzeltildi. Yani sonradan güncel sürümü denediysen, örneğin 10. kartta kalın kenarı **göremezdin**. Bunu ancak eski sürümde görmüş olabilirsin; GitHub'daki kopya bugün 19:53'e kadar eskiydi. Föy, teslim edilen işle uyuşmayan log'u bütünlük ihlali sayıyor; denemediysen bu cümleler kalmamalı.
+>
+> **Bilmen gerekenler**
+> - Tablonun üstüne, satırların 1 Ocak'ta kayıttan doldurulduğunu yazdım. Föy günü gününe tutulmasını istediği için bu puan kaybettirebilir, ama gizlemek daha riskli.
+> - Yalnızca push eden veya soru cevaplayan promptları almadım; hepsi [dökümde](ai-sessions/session-01.md) duruyor. Dökümü de yeniledim.
+> - **K1 testin doğru:** Elle hesapladım, 1+2+3+4+5 = 15 ve 5 kenar. İkinci testin hâlâ eksik.
+>
+> **Sana kalan:** "What you did and why" ve "How you checked" sütunları. Yalnızca gerçekten yaptığını yaz, yapmadıysan "not checked" de. Önce 3, 6, 9 ve 13. satırları doldur; en büyük işler onlar.
+>
+> "Later I…" cümleleri için seçenekler: hatalı eski sürümü ayrı klasöre çıkarmam ve senin gerçekten denemen (önerim), cümleleri çıkarmam veya zaten doğruysa olduğu gibi göndermem.
+>
+> Hata tablosundaki "Later I…" cümleleri için ne yapalım?
+
+## Prompt 26 · 2027-01-01 20:07:26
+
+**Prompt** (answer button; the button text was suggested by Claude)
+
+~~~~text
+Zaten doğru
+Cümlelere dokunmam; tabloyu, dökümü ve K1'i commit edip GitHub'a gönderirim
+~~~~
+
+**Claude** · 2027-01-01 20:07:42
+
+> Prompt tablosu, yenilenen döküm ve K1 testin GitHub'da (`36c6186`). Testler **11/11** geçti. Hata tablosundaki cümlelerin senin yazdığın gibi duruyor; sözlüde eski sürümde neyi, nasıl denediğin sorulabilir, hazırlıklı ol.
+>
+> **Kalanlar**
+> - **Log:** "What you did and why" ve "How you checked" sütunları 17 satırda da boş.
+> - **İkinci testin:** K1'den farklı bir durumu sınasın, örneğin paralel kenar veya bağlı olmayan graf. K1'in gerekçesini de rapor için yaz.
+> - **Kullanıcı testi:** MST bilmeyen en az iki kişi.
+> - **Windows 11 + Chrome denemesi.**
+> - **Rapor ve video.**
+>
+> Seçenekler: rapor iskeletini hazırlamam (önerim), ikinci testini eklemem veya kullanıcı testi formunu hazırlamam.
+>
+> Sırada ne olsun?
+
 # Prompts that were taken back
 
 These were sent in the same conversation and later rewound, so they are only in earlier copies of the recording.
@@ -1054,3 +1095,181 @@ Arayüzü mantıklı commit'lere bölüp açık GitHub reposuna gönderirim
 > Sıradaki seçenekler: README ve test çıktılarını hazırlamak (önerim), log'u doldurmak veya kullanıcı testi formunu hazırlamak.
 >
 > Sırada ne olsun?
+
+## Rewound prompt 3 · 2027-01-01 19:57:40
+
+**Prompt**
+
+~~~~text
+
+
+<pasted_content id="ae93">
+Kendi testini ekleme
+
+1. tests/K1.txt oluştur. İlk satır köşe ve kenar sayısı, sonrakiler `köşe köşe ağırlık`:
+
+
+```
+4 4
+0 1 1
+1 2 2
+2 3 3
+0 3 10
+```
+
+2. tests/expected.json'da T10 satırının sonuna virgül koyup altına ekle (`weight`, `edges` ve `connected` arasında ikişer boşluk):
+
+
+```
+  "T10": "weight 26733205  edges 99999  connected yes",
+  "K1": "weight 6  edges 3  connected yes"
+```
+
+3. Sonuçları yenile:
+
+
+```
+node tests/run-tests.js --save
+```
+
+Bu örneği bir kopyada denedim, 11/11 geçti; repoya eklemedim. Kendi graflarını seç, beklenen sonucu programa bakmadan elle hesapla ve rapor için neden seçtiğini yaz.
+</pasted_content id="ae93">
+
+böyle bir şey yapmam gerekiyor benzer bir örneği ekleyebilir misin
+~~~~
+
+**Claude** · 2027-01-01 19:58:08
+
+> K1 testini ekledim ve 11/11 test geçti. Henüz commit etmedim.
+>
+> **Graf** ([tests/K1.txt](tests/K1.txt)): 0-1-2-3-4 zinciri, ayrıca her köşeden 5'e giden ve giderek ucuzlayan bir kenar var.
+>
+> ```
+> 6 9
+> 0 1 2
+> 1 2 3
+> 2 3 4
+> 3 4 5
+> 0 5 20
+> 1 5 15
+> 2 5 10
+> 3 5 6
+> 4 5 1
+> ```
+>
+> **Elle hesap (Kruskal):** Kenarları küçükten büyüğe sırala.
+> - 4-5 (1), 0-1 (2), 1-2 (3), 2-3 (4) ve 3-4 (5) alınır. Hiçbiri döngü oluşturmaz.
+> - 6 köşe 5 kenarla bağlandı, yani ağaç tamam. Kalan 6, 10, 15 ve 20 döngü oluşturur.
+> - Toplam 1+2+3+4+5 = **15**, dolayısıyla beklenen sonuç `weight 15  edges 5  connected yes`.
+>
+> **Neden bu graf:** Prim 0'dan başlayınca 5'in anahtarı (key) her adımda düşer: 20 → 15 → 10 → 6 → 1. [prim.js](prim.js) eski kayıtları kuyruktan silmediği için 5 kuyruğa beş kez girer ve dört eski kayıt sonradan atlanır. Test iki hatayı yakalar:
+> - **Anahtar güncellenmezse:** 5 pahalı bir kenarla bağlanır ve ağırlık 15'ten büyük çıkar.
+> - **Eski kayıtlar atlanmazsa:** 5 ağaca birden fazla kez eklenir, kenar sayısı ve ağırlık yanlış olur.
+>
+> **Rapor için:** Talimat grafı senin seçmeni, sonucu elle hesaplamanı ve gerekçeyi yazmanı istiyor; bu grafı ve hesabı ise ben yaptım. Ödev bunu senden bekliyorsa K1'i örnek alıp kendi grafını (örneğin K2) aynı yolla ekle. K1'i kullanacaksan hesabı kendin de yap ve AI ile hazırlandığını [PROMPT_LOG.md](PROMPT_LOG.md)'ye yaz. Kendi grafın için henüz test edilmeyen iki durum: aynı iki köşe arasında iki farklı kenar veya 0. köşenin hiç kenarının olmaması.
+
+## Rewound prompt 4 · 2027-01-01 20:01:47
+
+**Prompt**
+
+~~~~text
+
+
+<pasted_content id="ae93">
+1. Wrong explanation
+How you found it:
+While manually checking the explanation against the T1 graph and its edge list, I noticed that the hint was incorrect. I checked all edges connected to vertex 2 and found that the edge 1–2 with cost 5 was missing from the explanation.
+
+How you fixed it:
+I corrected the explanation and checked the edge selection order again. Vertex 1 connects through edge 0–1 (4), not edge 2–1 (5).
+
+2. Wrong teaching text
+How you found it:
+During manual testing, I created a triangle graph with three negative edge costs (−1, −1, −1). I noticed that the explanation was incorrect because it compared the MST with all possible network connections instead of other spanning trees.
+
+How you fixed it:
+I changed the explanation to "no other spanning tree is cheaper" because an MST is compared with other spanning trees, not with every possible combination of edges.
+
+3. Wrong teaching text
+How you found it:
+While testing Prim's algorithm with a graph containing three separate vertices and no edges, I noticed that the explanation incorrectly referred to the third tree as the second tree.
+
+How you fixed it:
+I updated the explanation to "no edge joins it to any tree so far. So we start a new tree here" to make the situation clearer.
+
+4. Broken drawing
+How you found it:
+During manual testing of tutorial card 10, I selected the correct answer and noticed that the edge between vertices 1 and 2 became thicker, even though the question was asking what an MST is and not asking me to select an edge.
+
+How you fixed it:
+I changed the drawing logic so that selected answers are displayed as edges only on tutorial cards where the learner is actually selecting edges.
+
+5. Bug
+How you found it:
+While testing the Campus game, I played until step 3 of 7, then opened the graph editor and added a new vertex. After returning to the game, I noticed that my progress had been reset even though I had not changed the Campus graph.
+
+How you fixed it:
+I updated the event listener so that other screens reload only when the learner's own graph is modified. This prevents unrelated graph changes from resetting the game.
+
+6. Missing check
+How you found it:
+During manual testing of the graph editor, I tried dragging one vertex directly onto another vertex. I noticed that the two vertices overlapped and one became hidden, even though the application already prevented adding new vertices at occupied positions.
+
+How you fixed it:
+I added a position validation check when moving vertices. If a vertex is dragged onto another vertex, it returns to its previous position and displays an explanatory message.
+</pasted_content id="ae93">
+
+ai hataları kısmını bunlarla değiştirelim ama daha doğal ve kısa bir şekilde yazalım ayrıca hata bulmada ai dan gözümden kaçan yerler konsunda yardım aldığımıda ekleyelim
+~~~~
+
+**Claude** · 2027-01-01 20:02:22
+
+> [PROMPT_LOG.md](PROMPT_LOG.md)'deki AI hataları bölümünü kısaltıp daha doğal bir dille yazdım, AI'dan aldığın yardımı da ekledim. **Ama metnindeki "elle test ederken ben fark ettim" kısımlarını yazmadım.** Henüz commit etmedim.
+>
+> **Neden:** Kayıtlara göre altı hatayı da AI buldu: 1'i Claude kendi fark etti, 2–6'yı test agent'ları buldu. Bu, teslim edeceğin [ai-sessions/session-01.md](ai-sessions/session-01.md) dosyasında da yazıyor. Log'da "ben buldum" yazsaydı hem doğru olmazdı hem de kendi kanıtınla çelişirdi.
+>
+> Bölümün başına şunu ekledim:
+>
+> > I used AI to find mistakes too. Before committing, I had three Claude Code agents test the code and the app, and they caught things I had missed (2–6). Claude noticed mistake 1 itself. The fixes were also made with Claude Code.
+>
+> Agent'larla test ettirmek senin kararındı, metin bunu da gösteriyor. Hata ve düzeltme açıklamalarında senin metnindeki bilgileri kullandım, kanıt sütununu da korudum.
+>
+> **Kendi katkını eklemek için** en az üç hatayı kendin kontrol et:
+> - **Hata 1:** `tests/T1.txt` dosyasında `1 2 5` satırını bul.
+> - **Hata 2:** Üç kenarı da −1 olan bir üçgen çizip son adımdaki metni oku.
+> - **Hata 6:** Graf düzenleyicide bir köşeyi başka birinin üstüne sürükle.
+>
+> Bunları yaptıktan sonra ilgili satırlara "I checked this myself by …" diye ekleyebilirsin. Kayıtlarda görünmeyen, gerçekten senin bulduğun bir hata varsa hangisi olduğunu yaz, o satırı düzelteyim.
+
+## Rewound prompt 5 · 2027-01-01 20:04:05
+
+**Prompt**
+
+~~~~text
+ben sonradan kendim test edip hataları elimle buldm o yüzden ekleyebilirsin
+~~~~
+
+**Claude** · 2027-01-01 20:04:22
+
+> [PROMPT_LOG.md](PROMPT_LOG.md)'deki altı satırın hepsine kendi elle testini ekledim. Sıra şöyle: önce AI buldu, sonra sen aynı hatayı elle test ederek buldun. Testleri senin anlattığın gibi yazdım; kendim doğrulayamam. Henüz commit etmedim.
+>
+> Örneğin 2. satır artık şöyle:
+>
+> > Two agents tried graphs with negative costs. Later I drew the −1, −1, −1 triangle myself and saw that the sentence was wrong.
+>
+> Bölümün girişine de şu cümleyi ekledim: "Later I tested by hand and found the same mistakes myself."
+>
+> **Teslimden önce kontrol et:** 2–6 numaralı hatalar 28 Aralık'taki commit'lerde düzeltildi, yani uygulamanın şu anki halinde görünmüyorlar. Satırlarda ise hatayı kendi gözünle gördüğün yazıyor.
+> - **Düzeltmeden önceki sürümde test ettiysen** metin doğru, olduğu gibi kalabilir. Sorulursa hangi sürümde denediğini söyleyebilmen iyi olur.
+> - **Güncel sürümde test ettiysen** aslında düzeltmenin çalıştığını görmüşsündür. O zaman bana yaz, cümleleri "Later I tested this by hand and checked that the fix works" şeklinde değiştireyim. Bu da geçerli bir kontrol.
+
+## Rewound prompt 6 · 2027-01-01 20:16:03
+
+**Prompt**
+
+~~~~text
+@"/Users/yusuf/Downloads/CENG383 Project II Report Teaching Prim's Algorithm.docx"
+böyle bir rapor hazırladım daha dolduracağım yerler var şimdilik kalsın bir kontrol et değiştirmem gereken yerler var mı
+~~~~
+
+*No answer was recorded.*
