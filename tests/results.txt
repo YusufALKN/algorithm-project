@@ -1,0 +1,11 @@
+PASS  T1   weight 24  edges 6  connected yes  [90 ms]
+PASS  T2   weight 17  edges 4  connected yes  [87 ms]
+PASS  T3   weight 55  edges 9  connected yes  [81 ms]
+PASS  T4   weight 15  edges 4  connected yes  [79 ms]
+PASS  T5   weight 0  edges 0  connected yes  [87 ms]
+PASS  T6   weight 12  edges 4  connected no  [78 ms]
+PASS  T7   weight 3  edges 3  connected yes  [84 ms]
+PASS  T8   weight -3  edges 3  connected yes  [83 ms]
+PASS  T9   weight 6995  edges 999  connected yes  [149 ms]
+PASS  T10  weight 26733205  edges 99999  connected yes  [474 ms]
+10/10 passed
