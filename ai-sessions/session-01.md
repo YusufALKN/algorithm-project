@@ -885,6 +885,119 @@ Bu oturumun ~/.claude/projects altındaki .jsonl kaydını bul. Script ile büt�
 
 > Kelime kelime kontrol temiz (63/63 metin). Buton etiketleri, sondaki nokta farkı yüzünden eksik işaretlenmiş; onu düzeltip testleri kaydediyorum.
 
+**Claude** · 2027-01-01 19:54:02
+
+> Oturum dökümü ve test sonuçları commit'lendi (`79424f4`), bekleyen 3 commit ile birlikte GitHub'a gitti. Testler **10/10** geçti, sonuçlar [tests/results.txt](tests/results.txt)'de.
+>
+> ## Döküm: [ai-sessions/session-01.md](ai-sessions/session-01.md)
+> - 22 prompt, tarih ve saatiyle (Türkiye saati), altlarında cevaplarla. Kayıttaki metinlerle otomatik karşılaştırdım, eksik yok. Araç çağrıları ve agent raporları dahil değil.
+> - **Buton cevapları işaretli:** Bazı promptlar benim önerdiğim butonlardı (ör. "Dijkstra"). Senin yazdığın gibi görünmesinler diye not düştüm. Hata sonrası uygulamanın gönderdiği mesaj da işaretli.
+> - **Geri alınmış 2 prompt** ana kayıtta yoktu. Aynı konuşmanın eski kopyalarından alıp ayrı bölüme koydum.
+> - Bu son isteğin cevabı yarım, çünkü döküm iş sürerken alındı.
+> - Script de repoda: [export-session.js](ai-sessions/export-session.js).
+>
+> ## Gizli bilgi
+> Dökümde şifre, token veya e-posta çıkmadı, bir şey silmem gerekmedi. Ama iki şey herkese açık:
+> - **E-postan commit'lerin yazar bilgisinde görünüyor**, eskiden gönderilenler dahil. Yeni commit'ler için GitHub'ın `noreply` adresini kullanabilirsin; eskileri temizlemek geçmişi yeniden yazmayı gerektirir.
+> - İlk promptta bilgisayarındaki dosya yolu (`/Users/yusuf/Downloads/…`) duruyor.
+>
+> ## Kendi testini ekleme
+> 1. `tests/K1.txt` oluştur. İlk satır köşe ve kenar sayısı, sonrakiler `köşe köşe ağırlık`:
+>
+> ```text
+> 4 4
+> 0 1 1
+> 1 2 2
+> 2 3 3
+> 0 3 10
+> ```
+>
+> 2. `tests/expected.json`'da T10 satırının sonuna virgül koyup altına ekle (`weight`, `edges` ve `connected` arasında **ikişer boşluk**):
+>
+> ```json
+>   "T10": "weight 26733205  edges 99999  connected yes",
+>   "K1": "weight 6  edges 3  connected yes"
+> ```
+>
+> 3. Sonuçları yenile:
+>
+> ```bash
+> node tests/run-tests.js --save
+> ```
+>
+> Bu örneği bir kopyada denedim, 11/11 geçti; repoya eklemedim. Kendi graflarını seç, beklenen sonucu programa bakmadan elle hesapla ve rapor için neden seçtiğini yaz.
+>
+> ## Teslim
+> Bugün 1 Ocak, yani **31 Aralık 23:55 geçti**. Föye göre her gün 10 puan gidiyor. README hâlâ yok ve [PROMPT_LOG.md](PROMPT_LOG.md)'deki prompt tablosu boş.
+>
+> Seçenekler: README'yi yazmam (önerim), testlerini eklemem veya prompt tablosunu dökümden doldurmam.
+>
+> Sırada ne olsun?
+
+## Prompt 23 · 2027-01-01 19:56:04
+
+**Prompt** (answer button; the button text was suggested by Claude)
+
+~~~~text
+README'yi yaz
+Kurulum, çalıştırma, test ve AI araçlarını yazarım; push'tan önce sana gösteririm
+~~~~
+
+**Claude** · 2027-01-01 19:56:47
+
+> [README.md](README.md) hazır, henüz commit veya push etmedim. Föyün istediği kurulum, çalıştırma, test, takım ve AI araçları bölümleri var; ekranları, proje yapısını ve "dışarıdan kod yok" notunu da ekledim. İçindeki test komutlarını çalıştırdım, hepsi geçti; dosya bağlantıları da doğru.
+>
+> **Göndermeden önce şunları doğrula:**
+> 1. **Takım:** Yalnızca "Yusuf Alkan" yazdım. Eşin varsa veya öğrenci numarası gerekiyorsa söyle.
+> 2. **AI araçları:** Yalnızca Claude Code 2.1.358 ve Claude Opus 5.6 yazıyor; ikisini de oturum kaydından aldım. ChatGPT, Copilot gibi başka bir araç kullandıysan eklenmeli, föy hepsini istiyor.
+> 3. **Dışarıdan kod:** "None" yazdım. Başka yerden kod, görsel veya metin aldıysan kaynak göstermelisin.
+>
+> **Windows 11 + Chrome hâlâ denenmedi.** README "çift tıkla, açılır" diyor, bunu gerçek bir Windows bilgisayarda bir kez dene.
+>
+> **Teslim tarihi:** Föyün başında "31/12/2026 23:55" yazıyor, ama teslim bölümünde tarihin hoca tarafından ayrıca duyurulacağı söyleniyor. Gecikip gecikmediğini ders sayfasından kontrol et.
+>
+> README'yi commit edip herkese açık GitHub repona göndereyim mi?
+
+## Prompt 24 · 2027-01-01 19:57:47
+
+**Prompt** (answer button; the button text was suggested by Claude)
+
+~~~~text
+Evet, gönder
+~~~~
+
+**Claude** · 2027-01-01 19:58:02
+
+> README commit'lendi ve GitHub'a gitti (`1c59ece`): [YusufALKN/algorithm-project](https://github.com/YusufALKN/algorithm-project).
+>
+> **Teslime kalanlar**
+> - **Prompt tablosu:** [PROMPT_LOG.md](PROMPT_LOG.md)'de hâlâ boş. Dökümdeki gerçek tarihlerle doldurulabilir, ama sonradan doldurulduğunu gizleme: föy günü gününe tutulmasını istiyor.
+> - **Kendi iki testin**, gerekçeleriyle.
+> - **Kullanıcı testi:** MST bilmeyen en az iki kişi. Başkalarına bağlı olduğu için bunu hemen ayarla.
+> - **Windows 11 + Chrome denemesi.**
+> - **Rapor** (PDF, en fazla 12 sayfa + ekler) ve **5–7 dakikalık video**.
+>
+> Seçenekler: prompt tablosunun prompt ve çıktı sütunlarını dökümden doldurmam (önerim), testlerini eklemem veya rapor iskeletini hazırlamam.
+>
+> Sırada ne olsun?
+
+## Prompt 25 · 2027-01-01 20:05:28
+
+**Prompt** (answer button; the button text was suggested by Claude)
+
+~~~~text
+Prompt tablosunu doldur
+Prompt ve çıktı sütunlarını dökümden doldururum; karar ve kontrol sana kalır
+~~~~
+
+**Claude** · 2027-01-01 20:05:51
+
+> PROMPT_LOG.md'deki hata tablosu benim yazdığımdan farklı görünüyor; üstüne yazmadan önce bakıyorum.
+
+**Claude** · 2027-01-01 20:06:03
+
+> Tabloyu ve K1 testini sen düzenlemişsin, onlara dokunmuyorum. Yalnızca boş prompt tablosunu ve hata tablosundaki boş "Log row" sütununu dolduruyorum.
+
 # Prompts that were taken back
 
 These were sent in the same conversation and later rewound, so they are only in earlier copies of the recording.
