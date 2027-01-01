@@ -9,5 +9,7 @@
   "T8": "weight -3  edges 3  connected yes",
   "T9": "weight 6995  edges 999  connected yes",
   "T10": "weight 26733205  edges 99999  connected yes",
-  "K1": "weight 15  edges 5  connected yes"
+  "K1": "weight 15  edges 5  connected yes",
+  "U1": "weight 6  edges 2  connected yes",
+  "U2": "weight 0  edges 0  connected no"
 }
